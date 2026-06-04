@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "name": "Spring Park Clean-up Drive",
+        "category": "Volunteering",
+        "date": "2026-06-05",
+        "location": "Central Green Park",
+        "seats": 12,
+        "fee": "$0.00 (Free)",
+        "description": "Join your neighbors to plant native trees, clean up pathways, and beautify our community green spaces.",
+        "image": "images/cleanup.png"
+    },
+    {
+        "id": 2,
+        "name": "Central Plaza Farmers Market",
+        "category": "Shopping",
+        "date": "2026-06-07",
+        "location": "Central Square Plaza",
+        "seats": 85,
+        "fee": "$0.00 (Free Entry)",
+        "description": "Browse organic fresh produce, handmade artisan crafts, and delicious local baked goods at our weekly plaza market.",
+        "image": "images/market.png"
+    },
+    {
+        "id": 3,
+        "name": "Twilight Charity Concert",
+        "category": "Music",
+        "date": "2026-06-12",
+        "location": "Park Amphitheater",
+        "seats": 4,
+        "fee": "$25.00 (Donation)",
+        "description": "Enjoy beautiful acoustic melodies under warm fairy lights to support our local community food bank.",
+        "image": "images/concert.png"
+    },
+    {
+        "id": 4,
+        "name": "Annual Fine Art Exhibition",
+        "category": "Arts",
+        "date": "2026-06-15",
+        "location": "Civic Gallery Hall",
+        "seats": 40,
+        "fee": "$10.00 (Admission)",
+        "description": "A week-long showcase featuring outstanding canvases, sculptures, and creative photography by talented resident artists.",
+        "image": "images/exhibition.png"
+    },
+    {
+        "id": 5,
+        "name": "Youth Science & Tech Fair",
+        "category": "Education",
+        "date": "2026-06-20",
+        "location": "Community Center Gym",
+        "seats": 60,
+        "fee": "$5.00 (Admission)",
+        "description": "Inspiring young scientific minds presenting smart robotics, ecological science exhibits, and space models.",
+        "image": "images/science.png"
+    },
+    {
+        "id": 6,
+        "name": "Fun Family Sports Festival",
+        "category": "Sports",
+        "date": "2026-06-25",
+        "location": "Civic Sports Arena",
+        "seats": 150,
+        "fee": "$12.00 (Includes T-Shirt)",
+        "description": "Friendly athletic competition for all ages! Relay races, soccer matches, tug-of-war, and family activities.",
+        "image": "images/sports.png"
+    }
+]

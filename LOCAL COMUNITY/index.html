@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- External CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Embedded style overrides/adjustments -->
+    <style>
+        body {
+            /* Fallback solid dark color in case external stylesheet fails to load */
+            background-color: #090d16;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================== -->
+    <!-- NAVIGATION SECTION                         -->
+    <!-- ========================================== -->
+    <header id="mainHeader">
+        <div class="nav-container d-flex flex-column flex-md-row justify-content-between align-items-center py-3 px-4">
+            <a href="#" class="logo text-decoration-none fw-bold display-6">City Council Portal</a>
+            <nav class="my-2 my-md-0">
+                <ul class="d-flex list-unstyled m-0 p-0 align-items-center">
+                    <li class="nav-item"><a href="#" class="px-2">Home</a></li>
+                    <li class="nav-item"><a href="#events" class="px-2">Gallery</a></li>
+                    <li class="nav-item"><a href="#register" class="px-2">Register</a></li>
+                    <li class="nav-item"><a href="#feedback" class="px-2">Feedback</a></li>
+                    <li class="nav-item"><a href="#faq" class="px-2">FAQ</a></li>
+                    <li class="nav-item"><a href="#bulletin" class="px-2">News</a></li>
+                </ul>
+            </nav>
+            <div class="d-flex gap-2">
+                <form class="d-flex" role="search" onsubmit="event.preventDefault();">
+                    <input class="form-control form-control-sm me-2 bg-dark text-white border-secondary" type="search"
+                        id="eventSearchBox" placeholder="Quick Search events..." aria-label="Search">
+                </form>
+                <a href="help.html" target="_blank"
+                    class="help-btn btn btn-sm btn-outline-info text-capitalize rounded-pill">
+                    <i class="bi bi-question-circle"></i> FAQ Help
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT SECTION                       -->
+    <!-- ========================================== -->
+    <main class="container py-4">
+
+        <div id="welcomeBanner" class="p-4 mb-4 rounded-3 text-white"
+            style="background: linear-gradient(135deg, #101c38 0%, #1e356e 100%); border: 1px solid rgba(14, 165, 233, 0.25);">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="welcome-text">
+                    <h1 class="display-5 fw-bold text-capitalize">Welcome Back, <span class="highlight">Resident</span>!
+                    </h1>
+                    <p class="lead text-muted">Lightweight, browser-based community portal bringing civic services to
+                        your home.</p>
+                </div>
+                <div class="special-offer-box p-3 bg-dark bg-gradient border border-info rounded-3">
+                    🔥 <span style="color: var(--accent); font-weight: bold; text-transform: uppercase;">SPECIAL
+                        OFFER:</span>
+                    Complete 3 event registrations this month to receive a <span
+                        class="highlight fw-bold text-uppercase">Free Town Hall Medal!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Two-Column Layout -->
+        <div class="row">
+
+            <!-- Sidebar Area (col-md-3) -->
+            <aside class="col-12 col-md-3 d-none d-md-block">
+
+                <!-- Category filtering widget (DOM select input) -->
+                <div class="card bg-dark text-white border-secondary mb-4 shadow rounded-3 p-3">
+                    <h3 class="h5 text-info border-bottom border-secondary pb-2"><i class="bi bi-funnel-fill"></i>
+                        Filter Dashboard</h3>
+                    <div class="mb-3 mt-3">
+                        <label for="eventCategorySelect" class="form-label text-muted text-uppercase"
+                            style="font-size: 0.75rem;">Event Category</label>
+                        <select id="eventCategorySelect" class="form-select bg-dark text-white border-secondary">
+                            <option value="all">All Categories</option>
+                            <option value="Volunteering">Volunteering</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Music">Music</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Education">Education</option>
+                            <option value="Sports">Sports</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Customizations Widget -->
+                <div class="card bg-dark text-white border-secondary mb-4 shadow rounded-3 p-3">
+                    <h3 class="h5 text-info border-bottom border-secondary pb-2"><i class="bi bi-gear-fill"></i> Portal
+                        Preferences</h3>
+                    <p class="text-muted mt-2 mb-3" style="font-size: 0.8rem;">Save your preferred category so we can
+                        highlight relevant events when you return.</p>
+
+                    <div class="mb-3">
+                        <label for="prefEventType" class="form-label text-muted text-uppercase"
+                            style="font-size:0.7rem;">Set Default Choice</label>
+                        <select id="prefEventType"
+                            class="form-select form-select-sm bg-dark text-white border-secondary mb-2">
+                            <option value="">-- Choose Category --</option>
+                            <option value="Community Clean-up">Community Clean-up</option>
+                            <option value="Farmers Market">Farmers Market</option>
+                            <option value="Charity Concert">Charity Concert</option>
+                            <option value="Art Exhibition">Art Exhibition</option>
+                            <option value="Science & Tech Fair">Science & Tech Fair</option>
+                            <option value="Community Sports Day">Community Sports Day</option>
+                        </select>
+                    </div>
+
+                    <div class="p-2 mb-3 rounded border border-secondary bg-black" id="savedPrefText"
+                        style="font-size:0.75rem;">
+                        Loading stored preference...
+                    </div>
+
+                    <button type="button" id="clearPrefBtn" class="btn btn-danger btn-xs w-100 py-1"
+                        style="font-size: 0.75rem;">Clear Preferences</button>
+                </div>
+
+                <!-- 12.2 Spacing & Pricing Section Widget -->
+                <div class="card bg-dark text-white border-secondary mb-4 shadow rounded-3 p-3">
+                    <h3 class="h5 text-info border-bottom border-secondary pb-2"><i class="bi bi-tags-fill"></i> Council
+                        Entry Pricing</h3>
+                    <p class="text-muted mt-1" style="font-size: 0.75rem;">Special resident tiers for ticketing
+                        services:</p>
+
+                    <!-- Portal Entry Pricing Tiers -->
+                    <ul class="list-group list-group-flush bg-transparent" style="font-size: 0.8rem;">
+                        <li
+                            class="list-group-item bg-transparent text-white border-secondary py-2 px-1 d-flex justify-content-between">
+                            <span>General Volunteering</span> <strong class="text-success">FREE</strong>
+                        </li>
+                        <li
+                            class="list-group-item bg-transparent text-white border-secondary py-2 px-1 d-flex justify-content-between">
+                            <span>Art Gallery Pass</span> <strong class="text-info">$10.00</strong>
+                        </li>
+                        <li
+                            class="list-group-item bg-transparent text-white border-secondary py-2 px-1 d-flex justify-content-between">
+                            <span>Live Stage Concert</span> <strong class="text-warning">$25.00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Staff Login Button -->
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#adminLoginModal">
+                        <i class="bi bi-shield-lock-fill"></i> Staff Admin Access
+                    </button>
+                </div>
+
+            </aside>
+
+            <!-- Main Content Arena (col-md-9) -->
+            <section class="col-12 col-md-9">
+
+                <!-- Dynamic Upcoming Events Section -->
+                <div class="eventCard">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="m-0"><i class="bi bi-calendar-check-fill"></i> Upcoming Council Events</h2>
+                        <!-- Event loading indicator -->
+                        <div id="eventLoadSpinner" class="spinner-border spinner-border-sm text-info" role="status"
+                            style="display:none;">
+                            <span class="visually-hidden">Loading events...</span>
+                        </div>
+                    </div>
+                    <p class="section-desc">Explore and register for upcoming civic events, volunteer drives, and local
+                        gatherings in your neighborhood.</p>
+
+                    <!-- Dynamic Grid wrapper -->
+                    <div id="dynamicEventsGrid" class="row">
+                        <!-- Cards are appended here dynamically using JS -->
+                    </div>
+                </div>
+
+                <!-- Historical Gallery Section -->
+                <div class="eventCard" id="events">
+                    <h2><i class="bi bi-images"></i> Historical Photo Archive</h2>
+                    <p class="section-desc">Memories and highlights from our seasonal programs, clean-up drives, and
+                        community gatherings.</p>
+
+                    <!-- Responsive Table Layout -->
+                    <div class="table-responsive">
+                        <table class="gallery-table">
+                            <tr>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/cleanup.png" alt="Clean-up drive" title="Spring cleaning"
+                                            class="gallery-img img-border-cleanup">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Spring Cleaning</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Volunteers planting trees in
+                                        green spaces.</p>
+                                </td>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/market.png" alt="Farmers market" title="Fresh food"
+                                            class="gallery-img img-border-market">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Artisan Plaza Market</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Supporting local crops and
+                                        crafts.</p>
+                                </td>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/concert.png" alt="Stage concert" title="Cozy acoustic music"
+                                            class="gallery-img img-border-concert">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Charity Music Stage</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Fundraiser concert under
+                                        starlight.</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/exhibition.png" alt="Art center gallery"
+                                            title="Resident canvas works" class="gallery-img img-border-exhibition">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Resident Fine Art</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Exquisite canvases, frames, and
+                                        clay models.</p>
+                                </td>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/science.png" alt="Kids robotics projects"
+                                            title="Eco science fair" class="gallery-img img-border-science">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Youth Science Expo</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Innovative space robotics and
+                                        clean tech displays.</p>
+                                </td>
+                                <td>
+                                    <div class="gallery-img-container">
+                                        <img src="images/sports.png" alt="Active children athletics"
+                                            title="Town field sports festival" class="gallery-img img-border-sports">
+                                    </div>
+                                    <div class="gallery-caption text-capitalize">Fun Athletics Day</div>
+                                    <p class="gallery-desc" style="font-size: 0.75rem;">Civic relays, family races, and
+                                        team sports.</p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Master Schedule Table -->
+                <div class="eventCard">
+                    <h2><i class="bi bi-clock-history"></i> Council Master Schedule</h2>
+                    <p class="section-desc">Check weekly schedules, program times, and standard admission details for
+                        central council events.</p>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Event Reference</th>
+                                    <th>Weekly Occurrence</th>
+                                    <th>Target Arena</th>
+                                    <th>Standard Booking Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">Spring Park Clean-up</td>
+                                    <td>Saturday 08:00 AM</td>
+                                    <td>Central Park</td>
+                                    <td class="text-success fw-bold">FREE</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Farmers Plaza Market</td>
+                                    <td>Sunday 09:00 AM</td>
+                                    <td>Town Square</td>
+                                    <td class="text-success fw-bold">FREE</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Twilight Charity Concert</td>
+                                    <td>Friday 07:00 PM</td>
+                                    <td>Amphitheater</td>
+                                    <td class="text-info font-monospace">$25.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Annual Art Exhibition</td>
+                                    <td>Daily 10:00 AM</td>
+                                    <td>Civic Hall</td>
+                                    <td class="text-info font-monospace">$10.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Youth Science & Tech Fair</td>
+                                    <td>Wednesday 01:00 PM</td>
+                                    <td>Community Gym</td>
+                                    <td class="text-info font-monospace">$5.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Event Registration Form Section -->
+                <div class="eventCard" id="register">
+                    <h2><i class="bi bi-person-fill-add"></i> Resident Registration Hub</h2>
+                    <p class="section-desc">Enter registration details to request event reservations or community slots.
+                    </p>
+
+                    <form id="registrationForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="regName" class="form-label text-muted text-uppercase small fw-bold">Full Name
+                                *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                <input type="text" id="regName" name="regName" class="form-control"
+                                    placeholder="Enter your full name" autofocus required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="regEmail" class="form-label text-muted text-uppercase small fw-bold">Email
+                                Address *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                                <input type="email" id="regEmail" name="regEmail" class="form-control"
+                                    placeholder="name@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="regDate" class="form-label text-muted text-uppercase small fw-bold">Preferred
+                                Event Date *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar-event-fill"></i></span>
+                                <input type="date" id="regDate" name="regDate" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="regEventType" class="form-label text-muted text-uppercase small fw-bold">Select
+                                Event Type *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-flag-fill"></i></span>
+                                <select id="regEventType" name="regEventType" class="form-select" required>
+                                    <option value="">-- Choose an event option --</option>
+                                    <option value="Community Clean-up">Community Clean-up</option>
+                                    <option value="Farmers Market">Farmers Market</option>
+                                    <option value="Charity Concert">Charity Concert</option>
+                                    <option value="Art Exhibition">Art Exhibition</option>
+                                    <option value="Science & Tech Fair">Science & Tech Fair</option>
+                                    <option value="Community Sports Day">Community Sports Day</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <div
+                                class="fee-display alert alert-info bg-dark bg-gradient border-secondary text-info py-3 px-3 m-0 d-flex justify-content-between align-items-center rounded-3">
+                                <span class="small text-uppercase fw-bold text-white-50"><i class="bi bi-wallet2"></i>
+                                    Calculated Registration Fee:</span>
+                                <span id="feeDisplayVal" class="highlight fw-bold h5 m-0">$0.00 (Select event
+                                    type)</span>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <label for="regMessage"
+                                class="form-label text-muted text-uppercase small fw-bold">Additional Comments or
+                                Accommodations</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-chat-right-text-fill"></i></span>
+                                <textarea id="regMessage" name="regMessage" class="form-control" rows="3"
+                                    placeholder="Dietary conditions, wheelchair slots, team sign-ups..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end gap-2 mt-4">
+                            <button type="reset" class="btn btn-outline-secondary px-4 text-capitalize">Reset
+                                Fields</button>
+                            <button type="submit" class="btn btn-primary px-4 text-capitalize">Complete
+                                Registration</button>
+                        </div>
+
+                        <!-- Output container for registration status -->
+                        <div class="col-12">
+                            <output id="regOutput" class="confirm-message" name="confirmation"></output>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Real-Time Feedback card -->
+                <div class="eventCard" id="feedback">
+                    <h2><i class="bi bi-chat-left-text-fill"></i> Real-time Portal Feedback</h2>
+                    <p class="section-desc">Share your suggestions, recommendations, or questions with the portal team.
+                    </p>
+
+                    <form onsubmit="event.preventDefault();" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="fbPhone" class="form-label text-muted text-uppercase small fw-bold">Phone
+                                Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                <input type="tel" id="fbPhone" class="form-control" placeholder="e.g. +1 555-019-9022"
+                                    onblur="const phoneVal = this.value.trim(); const hint = document.getElementById('phoneHint'); if (phoneVal === '') { hint.style.display = 'none'; return; } const regex = /^\+?[0-9\s\-()]{7,15}$/; if(!regex.test(phoneVal)) { hint.innerHTML = '❌ Invalid format. Use: +1 555-019-9022'; hint.style.display = 'block'; hint.style.color = 'var(--accent)'; } else { hint.innerHTML = '✅ Valid phone format!'; hint.style.display = 'block'; hint.style.color = 'var(--success)'; }">
+                            </div>
+                            <div id="phoneHint" class="validation-hint mt-1" style="display:none; font-size:0.8rem;">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="fbMessage" class="form-label text-muted text-uppercase small fw-bold">Feedback
+                                Message</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-chat-left-quote-fill"></i></span>
+                                <textarea id="fbMessage" class="form-control" rows="2" maxlength="200"
+                                    placeholder="Type letters to count characters..."></textarea>
+                            </div>
+                            <div id="charCounterVal" class="char-counter mt-1 text-end text-muted small"
+                                style="font-size:0.8rem;">0 / 200 characters</div>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end mt-3">
+                            <button type="button" id="fbSubmitBtn" class="btn btn-primary px-4 text-capitalize"
+                                onclick="alert('📢 Feedback submitted successfully!'); document.getElementById('fbMessage').value = ''; document.getElementById('fbPhone').value = ''; document.getElementById('phoneHint').style.display='none'; document.getElementById('charCounterVal').textContent = '0 / 200 characters';">
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Media Video Section -->
+                <div class="eventCard">
+                    <h2><i class="bi bi-play-btn-fill"></i> Volunteer Promo Invite</h2>
+                    <p class="section-desc">Watch our community video invite to see volunteers in action.</p>
+
+                    <div class="media-container">
+                        <!-- Video Invite element with inline oncanplay event -->
+                        <video id="promoVideo" controls poster="images/volunteer_cleanup.png" preload="auto"
+                            oncanplay="const status = document.getElementById('videoStatusMsg'); status.textContent = 'Video ready to play'; status.style.color = 'var(--success)'; status.style.borderColor = 'var(--success)';">
+                            <source src="images/volunteer_promo.mp4" type="video/mp4">
+                            <source src="https://vjs.zencdn.net/v/oceans.mp4" type="video/mp4">
+                            Your browser does not support the HTML5 video tag.
+                        </video>
+                        <div class="video-status" id="videoStatusMsg">Buffering promo stream...</div>
+                    </div>
+                </div>
+
+                <!-- Civic Location Mapping Card -->
+                <div class="eventCard">
+                    <h2><i class="bi bi-geo-alt-fill"></i> Civic Location Mapping</h2>
+                    <p class="section-desc">Find local venues and map coordinates for upcoming events.</p>
+
+                    <div class="geo-panel">
+                        <button type="button" id="findGeoBtn" class="btn btn-primary"
+                            style="align-self: flex-start; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>Find Nearby Events</span> 📍
+                        </button>
+
+                        <div class="geo-data">
+                            <div id="geoPlaceholder" class="geo-placeholder">Your coordinate status will display here.
+                            </div>
+
+                            <div id="geoResult" class="geo-result" style="display: none;">
+                                <div class="geo-item">
+                                    <span class="geo-label">Latitude</span>
+                                    <span class="geo-val" id="latVal">0.000000</span>
+                                </div>
+                                <div class="geo-item">
+                                    <span class="geo-label">Longitude</span>
+                                    <span class="geo-val" id="lngVal">0.000000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="geoStatusMsg" class="geo-status-msg" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Collapsible FAQs Accordion -->
+                <div class="eventCard" id="faq">
+                    <h2><i class="bi bi-question-diamond-fill"></i> Frequently Asked Questions</h2>
+                    <p class="section-desc">Helpful guidelines collapsible via Bootstrap Accordion JS plugin components.
+                    </p>
+
+                    <div class="accordion accordion-dark" id="portalFAQAccordion">
+                        <div class="accordion-item bg-dark border-secondary">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button bg-dark text-info collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false"
+                                    aria-controls="collapseOne">
+                                    How are my user preferences saved?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                                data-bs-parent="#portalFAQAccordion">
+                                <div class="accordion-body text-white-50">
+                                    When you choose a favorite category in the **User Storage Preferences** dashboard on
+                                    the left sidebar, it is immediately written into both <code>localStorage</code> and
+                                    <code>sessionStorage</code>. The portal will automatically pre-select it the next
+                                    time you reload the page!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark border-secondary">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button bg-dark text-info collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
+                                    aria-controls="collapseTwo">
+                                    How do I view pictures in High Resolution?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#portalFAQAccordion">
+                                <div class="accordion-body text-white-50">
+                                    Simply <span class="highlight">double-click</span> on any of the pictures inside our
+                                    image gallery table or upcoming event cards! A high-resolution overlay lightbox will
+                                    slide open. Click the Close icon at the top-right or press the <code>Escape</code>
+                                    key to exit the zoom view.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark border-secondary">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button bg-dark text-info collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false"
+                                    aria-controls="collapseThree">
+                                    Is there custom input validation on the forms?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#portalFAQAccordion">
+                                <div class="accordion-body text-white-50">
+                                    Yes! The registration form captures fields dynamically, checks for correct
+                                    formatting (such as email structures), prints inline error notices below incomplete
+                                    inputs, and submits mock payload packages to JSONPlaceholder servers using fetch
+                                    APIs.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newspaper Bulletin Section -->
+                <div class="eventCard" id="bulletin">
+                    <h2><i class="bi bi-newspaper"></i> Community Bulletin Board</h2>
+                    <p class="section-desc">Read the latest community bulletins, news alerts, and local city
+                        achievements.</p>
+
+                    <div class="bulletin-columns">
+                        <h4>Spring Restoration Project Complete!</h4>
+                        <p>The city's greening council is proud to announce that the Spring Restoration Project at
+                            Central Green Park has been completed successfully! Over 350 native shrubs were planted by
+                            80 local volunteers during our cleanup weekends, improving our park pathway's aesthetic
+                            appeal.</p>
+
+                        <h4>Plaza Farmers Market Extends Summer Hours</h4>
+                        <p>Due to popular request from local vendors and residents, the weekly plaza market will open 1
+                            hour earlier on Sundays! You can browse local crops, raw honey, fresh organic bakery
+                            products, and artisan woodwork starting at 08:00 AM every Sunday morning. Make sure to
+                            pre-select your category to receive notifications!</p>
+
+                        <h4>Council Arts Gala Call for Submissions</h4>
+                        <p>Our annual fine arts gallery is calling for local submissions! Residents can submit canvas
+                            paintings, fine clay sculptures, photography frames, and digital drawings at the community
+                            administrative offices before June 10th. All visual entries will be displayed publicly in
+                            the gallery tables.</p>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FOOTER SECTION                             -->
+    <!-- ========================================== -->
+    <!-- Main Footer -->
+    <footer class="bg-black text-muted py-4 border-top border-secondary mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="footer-copy text-center text-md-start" style="font-size: 0.85rem;">
+                &copy; 2026 Local City Council Community Division. All rights reserved. Powered by HTML5, Bootstrap 5, &
+                jQuery.
+            </div>
+            <!-- Social media icons -->
+            <div class="footer-links d-flex gap-3 mt-2 mt-md-0" style="font-size: 1.1rem;">
+                <a href="https://facebook.com" target="_blank" class="text-muted"><i class="bi bi-facebook"></i></a>
+                <a href="https://twitter.com" target="_blank" class="text-muted"><i class="bi bi-twitter-x"></i></a>
+                <a href="https://instagram.com" target="_blank" class="text-muted"><i class="bi bi-instagram"></i></a>
+                <a href="https://github.com" target="_blank" class="text-muted"><i class="bi bi-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Zoom Overlay -->
+    <div id="galleryLightbox" class="lightbox" onclick="this.classList.remove('active')">
+        <button id="lightboxClose" class="lightbox-close" aria-label="Close Lightbox"
+            onclick="document.getElementById('galleryLightbox').classList.remove('active')">&times;</button>
+        <img id="lightboxImg" src="" alt="Enlarged gallery view" class="lightbox-content">
+    </div>
+
+    <!-- BOOTSTRAP MODALS -->
+
+    <!-- Modal success overlay popup -->
+    <div class="modal fade" id="registerSuccessModal" tabindex="-1" aria-labelledby="successModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border-info shadow-lg">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-info font-heading fw-bold" id="successModalLabel">
+                        <i class="bi bi-check-circle-fill"></i> Registration Complete!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalDetails">
+                    <!-- Loaded dynamically via JavaScript trigger -->
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-info btn-sm text-dark font-heading fw-bold"
+                        data-bs-dismiss="modal">Close & Return</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Administrative Access Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="adminModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border-secondary shadow-lg">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-warning font-heading fw-bold" id="adminModalLabel">
+                        <i class="bi bi-lock-fill"></i> Staff Administration Login
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-4">Access administrative controls to create new events, clear
+                        bookings, and download roster files.</p>
+
+                    <!-- Floating forms input controls -->
+                    <form
+                        onsubmit="event.preventDefault(); alert('📢 Access Denied: Administrator server connection offline.');">
+                        <div class="form-floating mb-3 text-dark">
+                            <input type="email" class="form-control bg-dark border-secondary text-white" id="adminEmail"
+                                placeholder="name@example.com" required>
+                            <label for="adminEmail" class="text-white-50">Email address</label>
+                        </div>
+                        <div class="form-floating mb-3 text-dark">
+                            <input type="password" class="form-control bg-dark border-secondary text-white"
+                                id="adminPassword" placeholder="Password" required>
+                            <label for="adminPassword" class="text-white-50">Password</label>
+                        </div>
+                        <div class="form-check text-start mb-3 text-muted" style="font-size:0.85rem;">
+                            <input class="form-check-input bg-dark border-secondary" type="checkbox" value=""
+                                id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Keep me logged in on this computer
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 font-heading fw-bold text-dark">Authenticate
+                            Roster Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery CDN dependency -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap 5 JS Bundle dependency -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main custom business logic controller -->
+    <script src="main.js"></script>
+</body>
+
+</html>
